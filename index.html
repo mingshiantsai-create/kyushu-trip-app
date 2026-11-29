@@ -1055,6 +1055,14 @@ body{margin:0;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antia
   #app.on-home .home>.todaycard,#app.on-home .home>.home-more{grid-column:1/-1}
 }
 
+/* 1/21 lodging parking (At Park Komemachi + Times Kajimachi backup) */
+#app .hc-park{margin-top:10px;padding-top:10px;border-top:1px solid var(--line,rgba(0,0,0,.08))}
+#app .hc-park-row{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:10px}
+#app .hc-park-row>div:first-child{min-width:0;width:100%}
+#app .hc-park-row p{margin:4px 0 0;font-size:13px;line-height:1.55;color:var(--ink-2)}
+#app .hc-park-acts{display:flex;gap:6px;flex-wrap:wrap}
+#app .hc-park-note{margin:8px 0 0}
+
 </style></head><body><div id="app">
 <header class="brand"><div class="brandmark"><div class="wordmark">KYUSHU 2027</div><div class="eyebrow">FAMILY ROAD TRIP</div></div><div class="brandside"><div class="version">2027.01.16 — 01.24<br>9 DAYS · FAMILY ROAD TRIP</div><button class="themebtn" type="button" aria-label="切換主題"></button></div></header>
 <div class="offbar" role="status" hidden>目前沒有網路：行程、電話、Mapcode 仍可看；Google 地圖與導航需要網路。</div><main id="k-content"></main><div class="toast" role="status" aria-live="polite" hidden></div><footer class="tabbar"></footer>
@@ -1274,8 +1282,8 @@ const routes={
  4:[stop('嬉野','出發','上午','','','','佐賀県嬉野市嬉野町大字下宿乙1021'),stop('佐賀縣立九州陶瓷文化館','景點','上午','免費停車場（官方約 310 台）','免費','','佐賀県立九州陶磁文化館 有田町戸杓乙3100-1'),stop('有田銘品館','購物','中午','有田站周邊','待核實','','有田銘品館 JR有田駅'),stop('ギャラリー有田','餐廳','中午','待核實','待核實','','ギャラリー有田 有田町本町乙3057'),stop('Arita Será（アリタセラ）','購物','下午','約 800 台','陶器市資訊寫免費；平日請以現場為準','','アリタセラ 有田町赤坂丙2351番地169'),stop('艸窯（練り上げワークショップ）','體驗','下午','待核實','待核實','','艸窯 有田町中樽2-28-14'),stop('豪斯登堡日航飯店','住宿','晚上','','','','ホテル日航ハウステンボス')],
  5:[stop('豪斯登堡','景點','全天','','','','ハウステンボス'),stop('豪斯登堡日航飯店','住宿','晚上','','','','ホテル日航ハウステンボス')],
  6:[stop('豪斯登堡日航飯店','出發','上午','','','','ホテル日航ハウステンボス'),stop('小倉城','景點','下午','','','','小倉城'),
-    stop('魚町銀天街','景點','下午','','','','魚町銀天街'),stop('皿倉山夜景','景點','晚上','','','','皿倉山 山上駅'),stop('樂天住宿小倉站前','住宿','晚上','無館內停車場，請使用附近投幣停車場','費用以現場為準','','福岡県北九州市小倉北区米町1-3-14')],
- 7:[stop('樂天住宿小倉站前','出發','上午','無館內停車場，請使用附近投幣停車場','費用以現場為準','','福岡県北九州市小倉北区米町1-3-14'),stop('門司港 Retro','景點','上午','','','','門司港レトロ'),stop('LaLaport 福岡','購物','下午','','','','ららぽーと福岡'),stop('庵飯店','住宿','晚上','','','','ホテル庵 博多駅南2-4-13')],
+    stop('魚町銀天街','景點','下午','','','','魚町銀天街'),stop('皿倉山夜景','景點','晚上','','','','皿倉山 山上駅'),stop('樂天住宿小倉站前','住宿','晚上','アットパーク米町1丁目（飯店隔壁、平面、格數少）','8–20時 30分100円（時間內最大1,300円）；20–8時 30分100円（時間內最大700円）。滿則 Times 小倉鍛冶町。費率以現場看板為準','','福岡県北九州市小倉北区米町1-3-14')],
+ 7:[stop('樂天住宿小倉站前','出發','上午','アットパーク米町1丁目（飯店隔壁、平面、格數少）','8–20時 30分100円（時間內最大1,300円）；20–8時 30分100円（時間內最大700円）。滿則 Times 小倉鍛冶町。費率以現場看板為準','','福岡県北九州市小倉北区米町1-3-14'),stop('門司港 Retro','景點','上午','','','','門司港レトロ'),stop('LaLaport 福岡','購物','下午','','','','ららぽーと福岡'),stop('庵飯店','住宿','晚上','','','','ホテル庵 博多駅南2-4-13')],
  8:[stop('櫛田神社・川端通','景點','上午','','','','櫛田神社 福岡'),stop('寶可夢中心福岡（博多マルイ 2F）','購物','下午','','10:00–21:00','','博多マルイ'),
     stop('Nintendo FUKUOKA','購物','下午','','','','Nintendo FUKUOKA'),stop('庵飯店','住宿','晚上','','','','ホテル庵 博多駅南2-4-13')],
  9:[stop('庵飯店出發','出發','約 07:00','','','','ホテル庵 博多駅南2-4-13'),stop('福岡機場國際線航廈','航班','08:00 前','國際線航廈','—','','福岡空港 国際線旅客ターミナル'),stop('CI111 起飛 → 12:35 抵桃園 T2','航班','11:00','','—','',null)]
@@ -1466,9 +1474,17 @@ const hotels=[
   note:'房型寫最多 4 人但「其中最多 2 位成人」，請確認。'},
  {dn:[6],n:'樂天住宿小倉站前',ja:'Rakuten STAY 小倉駅前',st:'ok',url:'https://stay.rakuten.co.jp/kokura-station/',img:'hotel-rakuten-stay.jpg',src:OFFICIAL,stops:['樂天住宿小倉站前'],
   bath:['無公共大浴場','客房有浴室'],bf:['不包含',''],dn2:['不包含',''],ci:'1/21 15:00–23:00',co:'1/22 10:00 前',cancel:'1/16 23:59 前（日本時間）',
-  tip:'方案不含餐，客房有廚房可自理。官方寫沒有館內停車場，請使用附近投幣停車場。10:00 退房後再出門司港。',addr:'福岡縣北九州市小倉北區米町1丁目3-14',
+  tip:'方案不含餐，客房有廚房可自理。10:00 退房後再出門司港。',addr:'福岡縣北九州市小倉北區米町1丁目3-14',
   tel:'050-1750-9719',
-  note:'最多 4 人；雙人床 1 台＋單人床 2 台；不加床、不提供嬰兒床。'},
+  note:'最多 4 人；雙人床 1 台＋單人床 2 台；不加床、不提供嬰兒床。',
+  parking:{
+    pri:{n:'アットパーク米町1丁目',sub:'飯店隔壁、平面、格數少',op:'AMANO Management Service',
+      rate:'8:00–20:00 30 分 100 円、時間內最大 1,300 円；20:00–8:00 30 分 100 円、時間內最大 700 円',
+      maps:'https://maps.app.goo.gl/ommvWxgm1DXTHfVe8'},
+    alt:{n:'Times 小倉鍛冶町',sub:'步行約 4 分，24 小時最大 900 円，限高 2.1 m',
+      q:'タイムズ小倉鍛冶町 福岡県北九州市小倉北区鍛冶町2-4',
+      url:'https://btimes.jp/fukuoka/times/BUK0030967/'},
+    note:'費率以現場看板為準。'}},
  {dn:[7,8],n:'庵飯店 Hotel Iori',ja:'ホテル庵',st:'ok',url:'https://hotel-iori.com/',img:'hotel-iori.jpg',src:OFFICIAL,stops:['庵飯店','庵飯店出發'],
   bath:['待確認','官網查不到公共大浴場'],bf:['不包含',''],dn2:['不包含',''],ci:'1/22 15:00 起',co:'1/24 10:00 前',cancel:'1/16 前',
   tip:'自助入住，前台 15:00–21:00 有人；1/24 約 07:00 出發去機場。',addr:'福岡市博多區博多駅南2-4-13',
@@ -1835,7 +1851,7 @@ function dayTabs(){const rn=(rain[S.day]||[]).length;
 function navbox(list){return list.length?`<section class="navbox"><div class="flex between"><h3>導航下一站</h3><div class="mode"><button data-mode="test" class="${S.mode==='test'?'active':''}">行前測試</button><button data-mode="live" class="${S.mode==='live'?'active':''}">日本目前位置</button></div></div><div class="next"><div><select aria-label="下一站" id="k-next">${list.map((s,i)=>`<option value="${i}" ${i===S.next?'selected':''}>${i+1}. ${esc(s.name)}</option>`).join('')}</select><p class="muted">${S.mode==='live'?'起點：由 Google Maps 使用裝置目前位置':'起點：'+(S.next?esc(target(list[S.next-1])):'目前位置（本日第一站）')} → ${esc(target(list[S.next]))}</p></div><a class="primary" href="${esc(url(S.next))}" target="_blank" rel="noopener">Google Maps 導航 ↗</a></div><div class="navfoot">導航以停車場為優先目的地<br>沿途 SA／PA 已列入停靠順序</div></section>`:''}
 function itinerary(){const list=routes[S.day];
  const open=S.mapOpen==null?innerWidth>=960:S.mapOpen;
- const stops=list.map((s,i)=>{const period=i===0||s.period!==list[i-1].period?'<div class="period">'+esc(s.period)+'</div>':'';if(S.day===4&&isAritaPm(s)){const first=list.findIndex(isAritaPm);if(i!==first)return '';return period+aritaChoice(list)}return `${period}${hotelFor(s)?`<article class="stop lodging">${hotelCard(hotelFor(s),S.day,'instop')}<div class="lodgefoot"><p class="muted">停車：${esc(s.park||'待核實')} · ${esc(s.fee||'費用待核實')}</p>${s.shops?'<div class="supply">附近補給｜'+esc(s.shops)+'</div>':''}${stopActions(s)}<div class="flex">${s.q?`<button class="mapjump" data-map="${i}">在地圖查看此站</button>`:''}</div></div></article>${nearRow(s.name)}`:isHeroStop(s)?heroCard(s,i)+nearRow(s.name):compactStop(s,i)}`}).join('');
+ const stops=list.map((s,i)=>{const period=i===0||s.period!==list[i-1].period?'<div class="period">'+esc(s.period)+'</div>':'';if(S.day===4&&isAritaPm(s)){const first=list.findIndex(isAritaPm);if(i!==first)return '';return period+aritaChoice(list)}return `${period}${hotelFor(s)?`<article class="stop lodging">${hotelCard(hotelFor(s),S.day,'instop')}<div class="lodgefoot">${hotelFor(s).parking?'':`<p class="muted">停車：${esc(s.park||'待核實')} · ${esc(s.fee||'費用待核實')}</p>`}${s.shops?'<div class="supply">附近補給｜'+esc(s.shops)+'</div>':''}${stopActions(s)}<div class="flex">${s.q?`<button class="mapjump" data-map="${i}">在地圖查看此站</button>`:''}</div></div></article>${nearRow(s.name)}`:isHeroStop(s)?heroCard(s,i)+nearRow(s.name):compactStop(s,i)}`}).join('');
  const trip=`<div class="workspace"><aside class="sidebar"><details class="fold mapfold" data-fold="map" ${open?'open':''}><summary>${ic('map')}<b>地圖與導航</b><span class="muted">${S.focus!=null?'已選單一站':'整日路線'}</span></summary>${open?mapModule():''}${navbox(list)}</details></aside>
  <div class="timeline"><div class="sectionhead tlhead"><h3>${ic('image')}主要景點與停靠順序</h3><span class="muted">${list.length} 站</span></div>${stops}</div></div>`;
  const body=S.dtab==='meal'?`<div class="mealview">${mealsCard(S.day)}</div>`:S.dtab==='rain'?`<div class="rainview">${rainCard(S.day)}</div>`:trip;
@@ -1847,12 +1863,17 @@ function hotelFor(s){return s.type==='住宿'?hotels.find(h=>h.stops.includes(s.
 function dlabel(h,day){if(day)return `D${day} | 1/${15+day}（${WD[day]}）住宿${h.dn.length>1?' · 第 '+(h.dn.indexOf(day)+1)+' 晚':''}`;
  const a=h.dn[0],b=h.dn[h.dn.length-1];return h.dn.length>1?`D${a}–D${b} | 1/${15+a}（${WD[a]}）起住宿 ${h.dn.length} 晚`:`D${a} | 1/${15+a}（${WD[a]}）住宿`}
 function hcell(icon,label,v){const tbd=v[0]==='待確認';return `<div class="hc-cell"><small>${ic(icon)}${label}</small><b class="${tbd?'tbd':''}">${esc(v[0])}</b>${v[1]?`<span>${esc(v[1])}</span>`:''}</div>`}
+function hotelPark(h){
+ if(!h.parking)return '';
+ const p=h.parking,nav=(u,l)=>`<a class="act nav" href="${esc(u)}" target="_blank" rel="noopener">${ic('navigation')}${l}</a>`;
+ const alt=p.alt.maps||('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.alt.q||p.alt.n));
+ return `<div class="hc-park"><div class="hc-park-row"><div><b>停車：${esc(p.pri.n)}</b><span class="muted">（${esc(p.pri.sub)}${p.pri.op?' · '+esc(p.pri.op):''}）</span><p>${esc(p.pri.rate)}</p></div><div class="hc-park-acts">${nav(p.pri.maps,'導航')}</div></div><div class="hc-park-row"><div><b>滿位備案：${esc(p.alt.n)}</b><span class="muted">（${esc(p.alt.sub)}）</span></div><div class="hc-park-acts">${nav(alt,'地圖')}${p.alt.url?`<a class="linkout" href="${esc(p.alt.url)}" target="_blank" rel="noopener">官方${ic('external-link')}</a>`:''}</div></div><p class="muted hc-park-note">${esc(p.note)}</p></div>`}
 function hotelCard(h,day,cls=''){
  if(h.empty)return `<article class="hcard hempty ${cls}"><div class="hc-top"><div class="hc-img noimg">${ic('bed-double')}</div><div class="hc-head"><small>${dlabel(h,day)}</small><h3 class="hc-name">尚未訂房</h3><span class="badge no">尚未訂房</span></div></div><p class="hc-tip">${esc(h.note)}</p></article>`;
  return `<article class="hcard ${cls}"><div class="hc-top"><img class="hc-img" src="assets/${h.img}" alt="${esc(h.n)} · ${esc(h.src)}" loading="lazy"><div class="hc-head"><small>${dlabel(h,day)}</small><a class="hc-name" href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.n)}</a><div class="ja">${esc(h.ja)}</div><span class="badge ok">已確認</span></div></div>
  <div class="hc-grid">${hcell('waves','大浴場',h.bath)}${hcell('coffee','早餐',h.bf)}${hcell('utensils','晚餐',h.dn2)}${hcell('log-out','Check-out',[h.co,''])}</div>
  <div class="hc-row"><span>Check-in：${esc(h.ci)}</span><span>取消：${esc(h.cancel)}</span></div>
- <p class="hc-tip">${esc(h.tip)}</p>${h.note?`<p class="resnote">${esc(h.note)}</p>`:''}
+ <p class="hc-tip">${esc(h.tip)}</p>${h.note?`<p class="resnote">${esc(h.note)}</p>`:''}${hotelPark(h)}
  <div class="hc-foot"><a class="linkout" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((h.ja?h.ja+' ':'')+h.addr)}" target="_blank" rel="noopener">${ic('map-pin')}${esc(h.addr)}</a>${(h.tel||(STOPINFO[h.stops[0]]||{}).tel)?`<a class="act tel" href="${telHref(h.tel||(STOPINFO[h.stops[0]]||{}).tel)}" aria-label="撥打電話 ${esc(h.tel||(STOPINFO[h.stops[0]]||{}).tel)}">${ic('phone')}${esc(h.tel||(STOPINFO[h.stops[0]]||{}).tel)}</a>`:''}<span>照片：<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.src)}</a></span></div></article>`}
 function mcard(x){return `<article class="rescard mcard"><div class="mc-top"><img class="mc-img" src="assets/${x.img}" alt="${esc(x.n)}" loading="lazy"><div class="mc-head"><div class="date">${esc(x.d)}</div><h3>${esc(x.n)}</h3><span class="badge ${x.st}">${esc(x.label)}</span></div></div><p class="mc-intro">${esc(x.intro)}</p><dl class="kv"><dt>提醒</dt><dd>${esc(x.info)}</dd></dl><div class="hc-foot">${x.u?`<a class="linkout" href="${esc(x.u)}" target="_blank" rel="noopener">官網${ic('external-link')}</a>`:`<a class="linkout" href="${pin({q:x.n.replace(/（.*）/,'')+' 佐賀'})}" target="_blank" rel="noopener">地圖${ic('external-link')}</a>`}<span>照片：<a href="${esc(x.srcu)}" target="_blank" rel="noopener">${esc(x.src)}</a></span></div></article>`}
 function gmapUrl(term){return GEO?`https://www.google.com/maps/search/${encodeURIComponent(term)}/@${GEO.lat.toFixed(5)},${GEO.lon.toFixed(5)},15z`:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(term)}
